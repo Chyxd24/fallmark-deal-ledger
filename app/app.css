@@ -22,6 +22,10 @@
 
 * { box-sizing: border-box; }
 
+/* .board and .detail both carry a display rule, which would otherwise beat the
+   browser's own [hidden] style and leave an empty grid band on the other view. */
+[hidden] { display: none !important; }
+
 html { -webkit-text-size-adjust: 100%; }
 
 body {
@@ -142,6 +146,8 @@ select {
   background: transparent; border: 1px solid var(--rule); border-radius: 2px; color: var(--ink-soft);
 }
 .reset:hover { border-color: var(--ink); color: var(--ink); }
+
+
 
 /* ---------- board ---------- */
 
@@ -333,4 +339,39 @@ select {
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
+}
+
+/* ---------- page gutter ----------
+   The masthead, controls, board and foot are full-bleed bands, so each one
+   carries the page's own gutter; on a wide screen the gutter grows with the
+   viewport so the ledger stays inside a 1216px measure instead of hugging
+   the window edge. */
+
+.masthead__rule,
+.masthead__bar,
+.controls,
+.resultbar,
+.board,
+.detail,
+.method,
+.foot {
+  max-width: 1216px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+@media (min-width: 1280px) {
+  .masthead__rule,
+  .masthead__bar,
+  .controls,
+  .resultbar,
+  .board,
+  .detail,
+  .method,
+  .foot {
+    padding-left: max(18px, calc((100vw - 1216px) / 2));
+    padding-right: max(18px, calc((100vw - 1216px) / 2));
+  }
 }

@@ -8,7 +8,7 @@ import { emptyQuery, readQuery, writeQuery, applyQuery, isFiltered } from './fil
 import { cardHTML } from './cards.js';
 import { detailHTML } from './detail.js';
 
-const FIELDS = ['id', 'product', 'store', 'domain', 'category', 'kind', 'option', 'sale', 'usual', 'discount', 'url', 'readUrl', 'checkedAt', 'signal', 'signalLabel', 'why', 'pricePct', 'discPct'];
+const FIELDS = ['id', 'product', 'store', 'domain', 'category', 'kind', 'option', 'sale', 'usual', 'discount', 'url', 'readUrl', 'checkedAt', 'signal', 'signalLabel', 'why', 'pricePct', 'discPct', 'available'];
 const STORE_FIELDS = ['name', 'domain', 'root', 'deals', 'priced', 'discounted', 'median', 'checkedAt'];
 
 const deals = R.map((row) => {
@@ -87,7 +87,7 @@ function paintControls() {
     .join('');
   const perSignal = countBy('signal');
   ui.verdicts.innerHTML = VERDICTS
-    .map((verdict) => `<button class="vchip vchip--${verdict.key}" type="button" data-signal="${verdict.key}" aria-pressed="false">${verdict.label}<span>${perSignal.get(verdict.key) || 0}</span></button>`)
+    .map((verdict) => `<button class="chip" type="button" data-signal="${verdict.key}" aria-pressed="false">${verdict.label}<b>${perSignal.get(verdict.key) || 0}</b></button>`)
     .join('');
 }
 
