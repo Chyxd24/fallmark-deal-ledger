@@ -6,7 +6,7 @@
 
 Fallmark is a static Black Friday / Cyber Monday deal ledger built for
 [make.fun's black-friday-deal-finder-01 bounty](https://make.fun/c/black-friday-deal-finder-01).
-It lists **119 checked deals from 10 stores across 8 categories**, each one read from
+It lists **450 checked deals from 29 stores across 8 categories**, each one read from
 that store's own product endpoint at a recorded minute.
 
 ## What is on the site
@@ -37,7 +37,7 @@ endpoint URL. Nothing on the site is fetched at run time: the rows live in
 ## The "is it really a deal" signal
 
 A discount alone does not make a deal, so each price is placed against the store's
-whole priced catalogue read the same morning (20,663 priced variants across the ten
+whole priced catalogue read the same morning (57,401 priced variants across the twenty-nine
 stores):
 
 - **Floor price** — the sale price sits in the cheapest few percent of that store's
@@ -56,7 +56,7 @@ variants at this store, at 75% off"), and the deal page repeats it as two percen
 app/                 the site: plain ES modules, one stylesheet, no build step
   index.html         the shell: masthead, controls, board, detail, method
   app.css            one stylesheet, mobile-first, paper-and-ink palette
-  deals.data.min.js  the 119 checked deals, one row each
+  deals.data.min.js  the 450 checked deals, one row each
   format.js          money, percent and UTC time formatting
   filters.js         query state, filtering and sorting
   cards.js           the deal card

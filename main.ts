@@ -1,8 +1,8 @@
 // black-friday-deal-finder-01 entry (Node 22, stdlib only): hands in the site this
-// repository holds. app/ is a static, offline deal ledger -- 119 deals read from ten
-// stores' own product endpoints, each with its sale price, the store's compare-at
-// price, the discount, the read time and the endpoint it was read from -- and the
-// page renders it from a local module with no network request of any kind.
+// repository holds. app/ is a static, offline deal ledger -- 450 deals read from
+// twenty-nine stores' own product endpoints, each with its sale price, the store's
+// compare-at price, the discount, the read time and the endpoint it was read from --
+// and the page renders it from a local module with no network request of any kind.
 //
 // This program does three things and nothing else: copy app/ and screenshots/ into
 // the output directory, then write dossier.json with the vendored buildDossier from
