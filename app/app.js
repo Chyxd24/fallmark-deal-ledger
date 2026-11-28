@@ -1,12 +1,13 @@
 // Fallmark's controller: builds the deal objects once, wires the search and
 // filter controls to the URL hash, and paints either the board or one deal's
-// sheet. All of it reads from the module beside it -- no fetch, no network.
+// sheet. All of it reads from the modules beside it -- no fetch, no network.
 
 import { R, S, C, M } from './deals.data.min.js';
 import { money, money0, pct, stamp, integer, esc } from './format.js';
 import { emptyQuery, readQuery, writeQuery, applyQuery, isFiltered } from './filters.js';
 import { cardHTML } from './cards.js';
 import { detailHTML } from './detail.js';
+import { VERDICTS, MEANING } from './verdicts.js';
 
 const FIELDS = ['id', 'product', 'store', 'domain', 'category', 'kind', 'option', 'sale', 'usual', 'discount', 'url', 'readUrl', 'checkedAt', 'signal', 'signalLabel', 'why', 'pricePct', 'discPct', 'available'];
 const STORE_FIELDS = ['name', 'domain', 'root', 'deals', 'priced', 'discounted', 'median', 'checkedAt'];
@@ -29,13 +30,6 @@ const meta = {
   generatedAt: M[0], from: M[1], to: M[2], total: M[3], storeCount: M[4],
   categoryCount: M[5], medianDiscount: M[6], priced: M[7], discounted: M[8]
 };
-
-const VERDICTS = [
-  { key: 'floor', label: 'Floor price' },
-  { key: 'sharp', label: 'Sharp cut' },
-  { key: 'fair', label: 'Fair cut' },
-  { key: 'routine', label: 'Routine' }
-];
 
 const ui = {
   date: document.getElementById('dateline'),
@@ -73,7 +67,8 @@ function paintMasthead() {
   ui.stats.innerHTML = stats
     .map(([value, label]) => `<span class="stat"><b>${value}</b><span>${label}</span></span>`)
     .join('');
-  ui.methodNote.textContent = `Every price on this page was read between ${stamp(meta.from)} and ${stamp(meta.to)} from the store's own product endpoint; ${integer(meta.priced)} priced variants were scanned across ${integer(meta.storeCount)} stores.`;
+  ui.methodNote.textContent = `Every price on this page was read between ${stamp(meta.from)} and ${stamp(meta.to)} from the store's own product endpoint; ${integer(meta.priced)} priced variants were scanned across ${integer(meta.storeCount)} stores. ` +
+    `Floor price: ${MEANING.floor}; sharp cut: ${MEANING.sharp}; fair cut: ${MEANING.fair}; routine: ${MEANING.routine}.`;
 }
 
 function paintControls() {
@@ -162,6 +157,12 @@ function wire() {
   ui.reset.addEventListener('click', () => { location.hash = writeQuery(emptyQuery()); });
   ui.board.addEventListener('click', (event) => {
     if (event.target.closest('[data-clear]')) location.hash = writeQuery(emptyQuery());
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isFiltered(query)) {
+      ui.q.value = '';
+      location.hash = writeQuery(emptyQuery());
+    }
   });
   window.addEventListener('hashchange', route);
 }
