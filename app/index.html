@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FALLMARK — Black Friday price ledger</title>
+<meta name="description" content="Fallmark is a Black Friday and Cyber Monday deal ledger: every price read from the store's own product endpoint, with the read time and the source on each deal.">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the deals</a>
+
+<header class="masthead">
+  <div class="masthead__rule"><span>BLACK FRIDAY · CYBER MONDAY PRICE LEDGER</span><span id="dateline" class="mono">—</span></div>
+  <div class="masthead__bar">
+    <h1 class="mark">Fallmark<span class="mark__dot">.</span></h1>
+    <p class="mark__sub">Every price on this page was read from the store's own catalogue endpoint, one deal at a time, and stamped with the minute it was read. No scraped summaries, no guesswork.</p>
+    <div class="masthead__stats" id="masthead-stats"></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="controls" aria-label="Search and filter deals">
+    <div class="controls__search">
+      <label class="lbl" for="q">Search products and stores</label>
+      <input id="q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="try “wallet”, “linen”, “leggings”, “ridge”">
+    </div>
+    <div class="controls__grid">
+      <div class="field">
+        <label class="lbl" for="cat">Category</label>
+        <select id="cat"><option value="">All categories</option></select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="store">Store</label>
+        <select id="store"><option value="">All stores</option></select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="disc">Discount</label>
+        <select id="disc">
+          <option value="0">Any discount</option>
+          <option value="40">40% or more</option>
+          <option value="50">50% or more</option>
+          <option value="60">60% or more</option>
+          <option value="70">70% or more</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="sort">Sort by</label>
+        <select id="sort">
+          <option value="signal">Best deal signal</option>
+          <option value="discount">Discount, high to low</option>
+          <option value="price">Price, low to high</option>
+          <option value="saving">Money saved, high to low</option>
+          <option value="checked">Recently checked</option>
+        </select>
+      </div>
+    </div>
+    <div class="verdicts" id="verdicts" role="group" aria-label="Filter by deal verdict"></div>
+  </section>
+
+  <div class="resultbar">
+    <p id="resultline" class="resultline mono" aria-live="polite"></p>
+    <button id="reset" class="reset" type="button" hidden>Clear filters</button>
+  </div>
+
+  <section id="board" class="board" aria-label="Deals"></section>
+
+  <section id="detail" class="detail" aria-label="Deal detail" hidden></section>
+
+  <section class="method" aria-label="How the prices were read">
+    <h2 class="method__h">How this ledger was built</h2>
+    <div class="method__cols">
+      <div>
+        <h3>One read per price</h3>
+        <p>Each deal was read from the store's own product endpoint at the timestamp printed on the card. The endpoint returns the live variant price and the compare-at price the store itself publishes, so the sale, the usual price and the discount are the store's numbers, not a third party's.</p>
+      </div>
+      <div>
+        <h3>The verdict, and why</h3>
+        <p>A discount alone does not make a deal. Every card carries a verdict measured against the store's whole priced catalogue that same morning: where the price sits among that store's variants, and how deep the cut runs against the discounts the store normally offers.</p>
+      </div>
+      <div>
+        <h3>What each verdict means</h3>
+        <ul class="method__list">
+          <li><b>Floor price</b> — among the cheapest few percent of the store's catalogue.</li>
+          <li><b>Sharp cut</b> — deeper than nearly every discount that store runs.</li>
+          <li><b>Fair cut</b> — a real markdown, in line with the store's usual depth.</li>
+          <li><b>Routine</b> — a sale, but no better than this store's everyday markdown. Shown so you can see it is not special.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="method__note" id="method-note"></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Fallmark is an independent price ledger. Prices move; the minute on each card is when this price was read, not a promise it still holds. Store links open the product page at the store.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
